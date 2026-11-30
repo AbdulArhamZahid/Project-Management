@@ -30,7 +30,7 @@ export const createTask = async (req, res) => {
                 priority,
                 assigneeId,
                 status,
-                due_date: new Date(due_data)
+                due_date: new Date(due_date)
             }
         })
 

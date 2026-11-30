@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { Mail, UserPlus } from "lucide-react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useSearchParams } from "react-router-dom";
+import { useAuth } from "@clerk/react";
+import { fetchWorkspaces } from "../features/workspaceSlice";
+import api from "../configs/api";
+import toast from "react-hot-toast";
 
 const AddProjectMember = ({ isDialogOpen, setIsDialogOpen }) => {
   const [searchParams] = useSearchParams();
 
   const id = searchParams.get("id");
+  const { getToken } = useAuth();
+  const dispatch = useDispatch();
 
   const currentWorkspace = useSelector(
     (state) => state.workspace?.currentWorkspace || null,
@@ -22,6 +28,21 @@ const AddProjectMember = ({ isDialogOpen, setIsDialogOpen }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsAdding(true);
+    try {
+      await api.post(
+        `/api/projects/${project.id}/addMember`,
+        { email },
+        { headers: { Authorization: `Bearer ${await getToken()}` } },
+      );
+      toast.success("Member added to project successfully");
+      setIsDialogOpen(false);
+      dispatch(fetchWorkspaces({ getToken }));
+    } catch (error) {
+      toast.error(error?.response?.data?.message || error.message);
+    } finally {
+      setIsAdding(false);
+    }
   };
 
   if (!isDialogOpen) return null;
