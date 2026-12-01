@@ -128,7 +128,6 @@ const sendTaskAssignmentEmail = inngest.createFunction(
             to: task.assignee.email,
             subject: `New Task Assignment in ${task.project.name}`,
             body: `
-                < !DOCTYPE html>
             <html>
                 <head>
                     <meta charset="UTF-8" />
@@ -209,7 +208,6 @@ const sendTaskAssignmentEmail = inngest.createFunction(
                             to: task.assignee.email,
                             subject: `Reminder: "${task.title}" is due today`,
                             body: `
-<!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8" />

@@ -1,68 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 @import "tailwindcss";
 
 * {
-    font-family: 'Outfit', sans-serif;
+  font-family: "Outfit", sans-serif;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 @layer base {
-    button {
-        cursor: pointer;
-    }
+  button {
+    cursor: pointer;
+  }
 
-    ::-webkit-scrollbar {
-        width: 0.5rem;
-    }
+  ::-webkit-scrollbar {
+    width: 0.5rem;
+  }
 
-    ::-webkit-scrollbar-track {
-        background-color: #e5e7eb;
-    }
+  ::-webkit-scrollbar-track {
+    background-color: #e5e7eb;
+  }
 
-    .dark ::-webkit-scrollbar-track {
-        background-color: #1c1c1e;
-    }
+  .dark ::-webkit-scrollbar-track {
+    background-color: #1c1c1e;
+  }
+  select option {
+    background-color: #ffffff;
+    color: #18181b;
+  }
 
-    ::-webkit-scrollbar-thumb {
-        background-color: #bbc3d1;
-        border-radius: 0.375rem;
-    }
+  .dark select option {
+    background-color: #18181b;
+    color: #e4e4e7;
+  }
 
-    .dark ::-webkit-scrollbar-thumb {
-        background-color: #374151;
-    }
+  ::-webkit-scrollbar-thumb {
+    background-color: #bbc3d1;
+    border-radius: 0.375rem;
+  }
 
-    ::-webkit-scrollbar-thumb:hover {
-        background-color: #99a5bc;
-    }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #374151;
+  }
 
-    .dark ::-webkit-scrollbar-thumb:hover {
-        background-color: #4b5563;
-    }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #99a5bc;
+  }
 
-    .dark input[type="date"]::-webkit-calendar-picker-indicator {
-        filter: invert(100%);
-    }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #4b5563;
+  }
 
-    input[type="checkbox"] {
-        appearance: none;
-        background-color: #d1d5db;
-        border-radius: 9999px;
-        cursor: pointer;
-        width: 1rem;
-        height: 1rem;
-    }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(100%);
+  }
 
-    .dark input[type="checkbox"] {
-        background-color: #374151;
-    }
+  input[type="checkbox"] {
+    appearance: none;
+    background-color: #d1d5db;
+    border-radius: 9999px;
+    cursor: pointer;
+    width: 1rem;
+    height: 1rem;
+  }
 
-    input[type="checkbox"]:checked {
-        background-color: #3b82f6;
-    }
+  .dark input[type="checkbox"] {
+    background-color: #374151;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: #3b82f6;
+  }
 }
